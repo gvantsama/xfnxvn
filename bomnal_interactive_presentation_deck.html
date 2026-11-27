@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-[#09090B] text-[#F3F1ED] antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOMNAL (봄날) — Final Presentation Deck</title>
+
+  <!-- Google Fonts: Playfair Display & Inter (Primary 2-Font System) + Noto Serif KR for subtle Hangul watermarks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            elevated: '#111114',
+            card: '#17171C',
+            hairline: '#242429',
+            porcelain: '#F3F1ED',
+            secondary: '#A19E98',
+            muted: '#6B6863',
+            blossom: '#FF4D79',
+            alleycyan: '#38BDF8',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            kr: ['"Noto Serif KR"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #09090B;
+      color: #F3F1ED;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    ::selection {
+      background: #FF4D79;
+      color: #09090B;
+    }
+
+    /* Subtle Darkroom Film Grain */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Slide Transition */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.is-active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Live Mini Rotary Dial Animation inside Slide 8 */
+    #demo-dial-ring {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .demo-node-lbl {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Subtle Dot Grid Background for System Slides */
+    .dot-bg {
+      background-image: radial-gradient(rgba(243, 241, 237, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #242429; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF4D79; }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col bg-[#09090B] text-[#F3F1ED] select-none">
+
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP PRESENTER CHROME BAR                                              -->
+  <!-- ===================================================================== -->
+  <header class="h-14 shrink-0 border-b border-[#242429] bg-[#09090B]/95 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between z-40">
+    <div class="flex items-center gap-3">
+      <span class="font-serif font-bold text-[19px] tracking-[0.04em] text-[#F3F1ED]">BOMNAL</span>
+      <span class="text-[#242429]">/</span>
+      <span id="top-section-label" class="text-[11px] font-medium uppercase tracking-[0.18em] text-[#FF4D79] truncate max-w-[200px] sm:max-w-none">
+        Final Presentation
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
+      <button id="btn-overview" type="button" class="px-3 py-1.5 rounded bg-[#111114] border border-[#242429] hover:border-[#FF4D79] hover:text-[#FF4D79] transition-colors" title="Slide Overview (O)">
+        Slides [O]
+      </button>
+      <button id="btn-fullscreen" type="button" class="hidden sm:inline-flex px-3 py-1.5 rounded bg-[#111114] border border-[#242429] hover:border-[#38BDF8] hover:text-[#38BDF8] transition-colors" title="Toggle Fullscreen (F)">
+        Fullscreen [F]
+      </button>
+      <span id="slide-counter" class="px-3 py-1.5 rounded bg-[#17171C] border border-[#242429] text-[#F3F1ED] tabular-nums">
+        01 / 13
+      </span>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN SLIDE STAGE (Scrollable on small viewports, centered on desktop) -->
+  <!-- ===================================================================== -->
+  <main id="deck-stage" class="flex-1 relative overflow-y-auto overflow-x-hidden">
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 01: COVER                                                     -->
+    <!-- =================================================================== -->
+    <section data-section="00 / Cover" class="slide is-active min-h-full w-full flex-col justify-between relative px-6 sm:px-14 lg:px-20 py-12 lg:py-16 overflow-hidden">
+      <!-- Atmospheric Seoul Neon Backdrop -->
+      <img
+        src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1800&q=85"
+        alt="Nocturnal Seoul Neon"
+        onerror="this.style.opacity='0'"
+        class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/88 to-[#09090B]/55 pointer-events-none"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute right-10 bottom-8 font-kr font-black text-[22vw] leading-none text-[#F3F1ED]/[0.04]">봄날</div>
+
+      <!-- Top Tag -->
+      <div class="relative z-10 flex items-center justify-between">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111114]/90 border border-[#242429] text-[11px] uppercase tracking-[0.18em] text-[#A19E98]">
+          <span class="w-2 h-2 rounded-full bg-[#FF4D79]"></span>
+          Media Design Final Project · 2026
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.18em] text-[#6B6863] hidden sm:inline">Use ← → Arrow Keys to Present</span>
+      </div>
+
+      <!-- Center Monumental Title -->
+      <div class="relative z-10 max-w-4xl my-auto py-8 space-y-6">
+        <div class="text-[12px] font-semibold uppercase tracking-[0.24em] text-[#FF4D79]">
+          Seoul Culture &amp; Architecture Online Journal
+        </div>
+        <h1 class="font-serif font-bold text-[60px] sm:text-[88px] lg:text-[108px] leading-[0.9] tracking-[-0.03em] text-[#F3F1ED]">
+          BOMNAL <span class="italic font-normal text-[#FF4D79]">봄날</span>
+        </h1>
+        <p class="font-sans font-light text-[18px] sm:text-[22px] leading-[1.6] text-[#A19E98] max-w-2xl">
+          An experimental digital publication balancing high-frequency daily journalism with bespoke interactive long-reads.
+        </p>
+      </div>
+
+      <!-- 5-Part Agenda Strip -->
+      <div class="relative z-10 grid grid-cols-2 sm:grid-cols-5 gap-3 pt-6 border-t border-[#242429] text-[11px]">
+        <div><span class="text-[#FF4D79] font-semibold block">01</span><span class="text-[#A19E98]">Design Inspiration</span></div>
+        <div><span class="text-[#FF4D79] font-semibold block">02</span><span class="text-[#A19E98]">Design System</span></div>
+        <div><span class="text-[#FF4D79] font-semibold block">03</span><span class="text-[#A19E98]">Visual &amp; Content Style</span></div>
+        <div><span class="text-[#FF4D79] font-semibold block">04</span><span class="text-[#A19E98]">Media Guidelines</span></div>
+        <div class="col-span-2 sm:col-span-1"><span class="text-[#38BDF8] font-semibold block">05</span><span class="text-[#A19E98]">Time Estimate</span></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 02: 01 INSPIRATION — CULTURAL & SPATIAL TENSION               -->
+    <!-- =================================================================== -->
+    <section data-section="01 / Design Inspiration" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10 relative overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-4 top-6 font-kr font-black text-[18vw] leading-none text-[#F3F1ED]/[0.03]">여백</div>
+
+      <div class="max-w-[1320px] w-full mx-auto space-y-8 relative z-10">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D79] block mb-1.5">01 / Source of Design Inspiration</span>
+            <h2 class="font-serif font-bold text-[38px] sm:text-[50px] leading-none">Seoul in <span class="italic font-normal text-[#FF4D79]">Two Tempos</span></h2>
+          </div>
+          <span class="text-[12px] text-[#A19E98]">Cultural &amp; architectural tension driving the brand</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Pillar 1: Euljiro Neon -->
+          <div class="bg-[#111114] border border-[#242429] rounded-md overflow-hidden flex flex-col">
+            <div class="h-48 relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=900&q=80" alt="Euljiro Neon" onerror="this.style.opacity='0'" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#111114] via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#FF4D79] text-[#09090B] text-[10px] font-semibold uppercase tracking-[0.14em] rounded-sm">02:14 AM · Voltage</span>
+            </div>
+            <div class="p-6 space-y-2 flex-1">
+              <h3 class="font-serif font-bold text-[24px] text-[#F3F1ED]">Euljiro Neon Alleys</h3>
+              <p class="text-[14px] leading-relaxed text-[#A19E98] font-light">
+                Rain-slicked granite reflecting stacked acrylic typography inspired our darkroom obsidian canvas (`#09090B`) and electric pink/cyan accents.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Bukchon Hanok -->
+          <div class="bg-[#111114] border border-[#242429] rounded-md overflow-hidden flex flex-col">
+            <div class="h-48 relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1583167617240-1b4d8e5f9f27?auto=format&fit=crop&w=900&q=80" alt="Bukchon Hanok" onerror="this.style.opacity='0'" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#111114] via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#38BDF8] text-[#09090B] text-[10px] font-semibold uppercase tracking-[0.14em] rounded-sm">Yeobaek · Void</span>
+            </div>
+            <div class="p-6 space-y-2 flex-1">
+              <h3 class="font-serif font-bold text-[24px] text-[#F3F1ED]">Bukchon Hanok Space</h3>
+              <p class="text-[14px] leading-relaxed text-[#A19E98] font-light">
+                Traditional Korean <em class="text-[#F3F1ED]">yeobaek</em> (intentional negative space) shapes our generous margins, 1px hairline structure, and calm reading cadence.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Joseon Moon Jars -->
+          <div class="bg-[#111114] border border-[#242429] rounded-md overflow-hidden flex flex-col">
+            <div class="h-48 relative overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=80" alt="Joseon Moon Jar" onerror="this.style.opacity='0'" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#111114] via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#F3F1ED] text-[#09090B] text-[10px] font-semibold uppercase tracking-[0.14em] rounded-sm">Off-Axis · Craft</span>
+            </div>
+            <div class="p-6 space-y-2 flex-1">
+              <h3 class="font-serif font-bold text-[24px] text-[#F3F1ED]">Joseon Moon Jars</h3>
+              <p class="text-[14px] leading-relaxed text-[#A19E98] font-light">
+                Organic asymmetry and warm porcelain ink (`#F3F1ED`) inspired our off-axis long-read spreads, diagonal staircase essay, and fragmented hero typography.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 03: 01 INSPIRATION — EDITORIAL & DIGITAL REFERENCES           -->
+    <!-- =================================================================== -->
+    <section data-section="01 / Design Inspiration" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10 dot-bg">
+      <div class="max-w-[1320px] w-full mx-auto space-y-8">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D79] block mb-1.5">01 / Editorial References</span>
+            <h2 class="font-serif font-bold text-[38px] sm:text-[50px] leading-none">Template <span class="italic font-normal text-[#A19E98]">vs.</span> Custom Folio</h2>
+          </div>
+          <span class="text-[12px] text-[#A19E98]">Inspired by Francesco Franchi, NYT Interactive &amp; Anton &amp; Irene</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Daily Dispatches Column -->
+          <div class="lg:col-span-6 bg-[#111114] border border-[#38BDF8]/35 rounded-md p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 bg-[#38BDF8] text-[#09090B] text-[10px] font-semibold uppercase tracking-[0.16em] rounded-sm">● Daily Dispatches</span>
+                <span class="text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">4–6 Stories / Day</span>
+              </div>
+              <h3 class="font-serif font-bold text-[32px] leading-tight text-[#F3F1ED]">Repeatable Editorial Template</h3>
+              <p class="text-[14.5px] leading-relaxed text-[#A19E98] font-light">
+                Built for morning commutes, lunch breaks, and evening browsing (2–4 min reads). Modeled on Swiss newspaper clarity and NYT’s structured article system.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-[#242429] text-[12px]">
+              <div class="p-3 bg-[#09090B] border border-[#242429] rounded"><span class="text-[#38BDF8] block font-semibold">12-Column Grid</span><span class="text-[#6B6863]">Consistent rhythm</span></div>
+              <div class="p-3 bg-[#09090B] border border-[#242429] rounded"><span class="text-[#38BDF8] block font-semibold">Sticky TOC</span><span class="text-[#6B6863]">Instant scannability</span></div>
+            </div>
+          </div>
+
+          <!-- Monthly Long-Read Column -->
+          <div class="lg:col-span-6 bg-[#111114] border border-[#FF4D79]/45 rounded-md p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 bg-[#FF4D79] text-[#09090B] text-[10px] font-semibold uppercase tracking-[0.16em] rounded-sm">★ Monthly Long-Read</span>
+                <span class="text-[11px] uppercase tracking-[0.14em] text-[#FF4D79]">1 Flagship / Month</span>
+              </div>
+              <h3 class="font-serif font-bold text-[32px] leading-tight text-[#F3F1ED]">Experimental Art-Directed Folio</h3>
+              <p class="text-[14.5px] leading-relaxed text-[#A19E98] font-light">
+                Breaks away from standard templates—treating the browser as a spatial exhibition inspired by Anton &amp; Irene’s custom case studies and NYT Interactive.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-[#242429] text-[12px]">
+              <div class="p-3 bg-[#09090B] border border-[#242429] rounded"><span class="text-[#FF4D79] block font-semibold">16-Column Grid</span><span class="text-[#6B6863]">Diagonal staircase flow</span></div>
+              <div class="p-3 bg-[#09090B] border border-[#242429] rounded"><span class="text-[#FF4D79] block font-semibold">Interactive Labs</span><span class="text-[#6B6863]">X-Ray Curtain &amp; Light Table</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 04: 02 DESIGN SYSTEM — COLOR PALETTE                          -->
+    <!-- =================================================================== -->
+    <section data-section="02 / Design System · Colors" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10 dot-bg">
+      <div class="max-w-[1320px] w-full mx-auto space-y-8">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D79] block mb-1.5">02 / The Design System</span>
+            <h2 class="font-serif font-bold text-[38px] sm:text-[50px] leading-none">Color <span class="italic font-normal text-[#A19E98]">Tokens</span></h2>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.14em] text-[#6B6863]">Click any swatch to copy HEX</span>
+        </div>
+
+        <!-- Neutrals -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5" id="slide-neutrals"></div>
+
+        <!-- Accents -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <button type="button" data-copy="#FF4D79" class="copy-chip bg-[#111114] border border-[#FF4D79]/45 hover:border-[#FF4D79] rounded-md p-5 flex items-center gap-5 text-left transition-colors">
+            <div class="w-16 h-16 rounded bg-[#FF4D79] shrink-0 shadow-[0_0_24px_rgba(255,77,121,0.35)]"></div>
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF4D79]">accent/blossom · #FF4D79</div>
+              <div class="font-serif font-bold text-[22px] text-[#F3F1ED]">Blossom Pink</div>
+              <div class="text-[12.5px] text-[#A19E98]">Brand signature, Monthly Long-Reads, Primary CTAs, Pull Quotes</div>
+            </div>
+          </button>
+
+          <button type="button" data-copy="#38BDF8" class="copy-chip bg-[#111114] border border-[#38BDF8]/45 hover:border-[#38BDF8] rounded-md p-5 flex items-center gap-5 text-left transition-colors">
+            <div class="w-16 h-16 rounded bg-[#38BDF8] shrink-0 shadow-[0_0_24px_rgba(56,189,248,0.3)]"></div>
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#38BDF8]">accent/alley-cyan · #38BDF8</div>
+              <div class="font-serif font-bold text-[22px] text-[#F3F1ED]">Alley Cyan</div>
+              <div class="text-[12.5px] text-[#A19E98]">Daily Dispatches, live timestamps, Rotary Dial active states</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 05: 02 DESIGN SYSTEM — TYPOGRAPHY (PLAYFAIR + INTER)          -->
+    <!-- =================================================================== -->
+    <section data-section="02 / Design System · Typography" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10 dot-bg">
+      <div class="max-w-[1320px] w-full mx-auto space-y-6">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D79] block mb-1.5">02 / The Design System</span>
+            <h2 class="font-serif font-bold text-[36px] sm:text-[48px] leading-none">Playfair Display &amp; <span class="italic font-normal text-[#FF4D79]">Inter</span></h2>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.14em] text-[#A19E98]">Strict 2-Font Editorial Pairing</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Specimens (4 Cols) -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="p-5 bg-[#111114] border border-[#242429] rounded-md space-y-2">
+              <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FF4D79]">Display Serif · 400 / 600 / 700 / Italic</div>
+              <div class="font-serif font-bold text-[50px] leading-none">Aa <span class="italic font-normal text-[#FF4D79]">Bb</span></div>
+              <div class="text-[13px] text-[#A19E98]">Playfair Display — Headlines, pull quotes, chapter numbers.</div>
+            </div>
+            <div class="p-5 bg-[#111114] border border-[#242429] rounded-md space-y-2">
+              <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#38BDF8]">UI &amp; Reading Sans · 300 / 400 / 500 / 600</div>
+              <div class="font-sans font-semibold text-[50px] leading-none">Aa <span class="font-light text-[#38BDF8]">Bb</span></div>
+              <div class="text-[13px] text-[#A19E98]">Inter — Body copy (68ch), navigation, badges &amp; metadata.</div>
+            </div>
+          </div>
+
+          <!-- Right Exact Spec Table (8 Cols) -->
+          <div class="lg:col-span-8 bg-[#111114] border border-[#242429] rounded-md overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#17171C] border-b border-[#242429] text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B6863]">
+                  <th class="py-3 px-4">Figma Text Style</th>
+                  <th class="py-3 px-3">Font &amp; Weight</th>
+                  <th class="py-3 px-3">Size / LH</th>
+                  <th class="py-3 px-4 text-right">Tracking</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#242429] text-[12.5px]">
+                <tr>
+                  <td class="py-3 px-4 font-serif font-bold text-[20px] text-[#F3F1ED]">Hero Fragment</td>
+                  <td class="py-3 px-3 text-[#A19E98]">Playfair · 700 / Italic</td>
+                  <td class="py-3 px-3 text-[#FF4D79] font-medium">88px / 0.88</td>
+                  <td class="py-3 px-4 text-right text-[#6B6863]">-0.02em</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-serif font-bold text-[18px] text-[#F3F1ED]">H1 Page Title</td>
+                  <td class="py-3 px-3 text-[#A19E98]">Playfair · 700 Bold</td>
+                  <td class="py-3 px-3 text-[#FF4D79] font-medium">56px / 1.02</td>
+                  <td class="py-3 px-4 text-right text-[#6B6863]">-0.02em</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-serif font-bold text-[16px] text-[#F3F1ED]">H2 Section Header</td>
+                  <td class="py-3 px-3 text-[#A19E98]">Playfair · 700 Bold</td>
+                  <td class="py-3 px-3 text-[#FF4D79] font-medium">36px / 1.08</td>
+                  <td class="py-3 px-4 text-right text-[#6B6863]">-0.01em</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-serif italic text-[16px] text-[#FF4D79]">Editorial Pull Quote</td>
+                  <td class="py-3 px-3 text-[#A19E98]">Playfair · 400 Italic</td>
+                  <td class="py-3 px-3 text-[#FF4D79] font-medium">28px / 1.30</td>
+                  <td class="py-3 px-4 text-right text-[#6B6863]">0em</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-sans font-light text-[14px] text-[#F3F1ED]">Body Editorial Copy</td>
+                  <td class="py-3 px-3 text-[#A19E98]">Inter · 300 Light</td>
+                  <td class="py-3 px-3 text-[#38BDF8] font-medium">16px / 1.78</td>
+                  <td class="py-3 px-4 text-right text-[#6B6863]">0em</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-sans font-medium text-[13px] text-[#F3F1ED]">UI Nav &amp; Buttons</td>
+                  <td class="py-3 px-3 text-[#A19E98]">Inter · 500 Medium</td>
+                  <td class="py-3 px-3 text-[#38BDF8] font-medium">13px / 1.20</td>
+                  <td class="py-3 px-4 text-right text-[#6B6863]">+0.02em</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-sans font-semibold text-[10px] uppercase tracking-[0.16em] text-[#38BDF8]">Kicker &amp; Meta</td>
+                  <td class="py-3 px-3 text-[#A19E98]">Inter · 600 SemiBold</td>
+                  <td class="py-3 px-3 text-[#38BDF8] font-medium">10px / 1.20</td>
+                  <td class="py-3 px-4 text-right text-[#6B6863]">+0.18em</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 06: 02 DESIGN SYSTEM — GRIDS, SPACING & RADII                 -->
+    <!-- =================================================================== -->
+    <section data-section="02 / Design System · Grids" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10 dot-bg">
+      <div class="max-w-[1320px] w-full mx-auto space-y-8">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D79] block mb-1.5">02 / The Design System</span>
+            <h2 class="font-serif font-bold text-[38px] sm:text-[50px] leading-none">Grids, Spacing &amp; <span class="italic font-normal text-[#A19E98]">Radius</span></h2>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.14em] text-[#6B6863]">8px Base Unit · 1440px Desktop / 390px Mobile</span>
+        </div>
+
+        <!-- 3 Grid Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-6 bg-[#111114] border border-[#242429] rounded-md space-y-4">
+            <div class="font-serif font-bold text-[44px] leading-none text-[#F3F1ED]">12 Cols</div>
+            <div>
+              <div class="text-[13px] font-semibold text-[#F3F1ED]">Home &amp; Standard Article</div>
+              <div class="text-[12px] text-[#A19E98] mt-1">1440px · 24px Gutter · 64px Margin</div>
+            </div>
+            <div class="grid grid-cols-12 gap-1 pt-2">
+              <div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div><div class="h-7 bg-[#F3F1ED]/15 rounded-sm"></div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-[#111114] border border-[#FF4D79]/45 rounded-md space-y-4">
+            <div class="font-serif font-bold text-[44px] leading-none text-[#FF4D79]">16 Cols</div>
+            <div>
+              <div class="text-[13px] font-semibold text-[#F3F1ED]">Experimental Long-Read</div>
+              <div class="text-[12px] text-[#A19E98] mt-1">1440px · 16px Gutter · 48px Margin · φ 38/62</div>
+            </div>
+            <div class="grid grid-cols-16 gap-0.5 pt-2" style="display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;">
+              <div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div><div class="h-7 bg-[#FF4D79]/25"></div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-[#111114] border border-[#38BDF8]/35 rounded-md space-y-4">
+            <div class="font-serif font-bold text-[44px] leading-none text-[#38BDF8]">4 Cols</div>
+            <div>
+              <div class="text-[13px] font-semibold text-[#F3F1ED]">Mobile Responsive</div>
+              <div class="text-[12px] text-[#A19E98] mt-1">390px · 16px Gutter · 20px Margin</div>
+            </div>
+            <div class="grid grid-cols-4 gap-2 pt-2">
+              <div class="h-7 bg-[#38BDF8]/25 rounded-sm"></div><div class="h-7 bg-[#38BDF8]/25 rounded-sm"></div><div class="h-7 bg-[#38BDF8]/25 rounded-sm"></div><div class="h-7 bg-[#38BDF8]/25 rounded-sm"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spacing & Radius Bar -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 p-5 bg-[#111114] border border-[#242429] rounded-md flex flex-wrap items-center justify-between gap-4 text-[12px]">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FF4D79]">Spacing Scale</span>
+            <div class="flex flex-wrap gap-3 text-[#A19E98]">
+              <span><strong class="text-[#F3F1ED]">4px</strong> xs</span>
+              <span><strong class="text-[#F3F1ED]">8px</strong> sm</span>
+              <span><strong class="text-[#F3F1ED]">16px</strong> md</span>
+              <span><strong class="text-[#F3F1ED]">24px</strong> lg</span>
+              <span><strong class="text-[#F3F1ED]">48px</strong> xl</span>
+              <span><strong class="text-[#F3F1ED]">96px</strong> section</span>
+            </div>
+          </div>
+          <div class="lg:col-span-5 p-5 bg-[#111114] border border-[#242429] rounded-md flex items-center justify-around gap-3 text-[12px]">
+            <span class="px-3 py-1 bg-[#09090B] border border-[#242429] rounded-none">0px Plates</span>
+            <span class="px-3 py-1 bg-[#09090B] border border-[#242429] rounded">4px Inputs</span>
+            <span class="px-3 py-1 bg-[#09090B] border border-[#FF4D79] rounded-full text-[#FF4D79]">999px Pills</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 07: 03 CONTENT & IMAGERY STYLE                                -->
+    <!-- =================================================================== -->
+    <section data-section="03 / Content & Image Style" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10">
+      <div class="max-w-[1320px] w-full mx-auto space-y-8">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D79] block mb-1.5">03 / Visual &amp; Content Style</span>
+            <h2 class="font-serif font-bold text-[38px] sm:text-[50px] leading-none">Photography &amp; <span class="italic font-normal text-[#FF4D79]">Art Direction</span></h2>
+          </div>
+          <span class="text-[12px] text-[#A19E98]">Cohesive darkroom treatment across stories &amp; contributors</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Atmospheric Story Plate -->
+          <div class="lg:col-span-5 bg-[#111114] border border-[#242429] rounded-md p-6 flex flex-col justify-between space-y-4">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FF4D79]">01 · Atmospheric Story Grading</div>
+            <div class="relative h-48 overflow-hidden border border-[#242429]">
+              <img src="https://images.unsplash.com/photo-1583167617240-1b4d8e5f9f27?auto=format&fit=crop&w=900&q=80" alt="Hanok Dusk" onerror="this.style.opacity='0'" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#09090B]/90 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 font-serif font-bold text-[20px]">Neo-Hanok Dusk</div>
+            </div>
+            <p class="text-[13.5px] text-[#A19E98] font-light leading-relaxed">
+              Deep shadows and warm tungsten highlights dissolve into `#09090B`. Gradient scrims protect Playfair headlines over photography.
+            </p>
+          </div>
+
+          <!-- Author Portrait Monochrome -> Color Hover -->
+          <div class="lg:col-span-4 bg-[#111114] border border-[#242429] rounded-md p-6 flex flex-col justify-between space-y-4 group">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#38BDF8]">02 · Author Portraits (Hover Me)</div>
+            <div class="h-48 overflow-hidden border border-[#242429]">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Author Portrait" onerror="this.style.opacity='0'" class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" />
+            </div>
+            <p class="text-[13.5px] text-[#A19E98] font-light leading-relaxed">
+              High-contrast grayscale by default keeps contributor grids unified; smoothly reveals full color on interaction.
+            </p>
+          </div>
+
+          <!-- Hairline & Cultural Watermark Rules -->
+          <div class="lg:col-span-3 bg-[#111114] border border-[#242429] rounded-md p-6 flex flex-col justify-between space-y-4">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F3F1ED]">03 · Graphic Rules</div>
+            <div class="space-y-3 text-[13px] text-[#A19E98]">
+              <div class="p-3 bg-[#09090B] border border-[#242429] rounded">
+                <strong class="text-[#F3F1ED] block">1px Hairlines</strong>
+                Crisp `#242429` dividers replace heavy drop shadows.
+              </div>
+              <div class="p-3 bg-[#09090B] border border-[#242429] rounded">
+                <strong class="text-[#F3F1ED] block">4% Hangul Ghosts</strong>
+                Oversized `여백` &amp; `봄날` add cultural depth without noise.
+              </div>
+              <div class="p-3 bg-[#09090B] border border-[#242429] rounded">
+                <strong class="text-[#FF4D79] block">Format Color-Coding</strong>
+                Pink = Long-Read · Cyan = Daily.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 08: 03 SIGNATURE DESIGN ELEMENTS (LIVE INTERACTIVE DEMO!)     -->
+    <!-- =================================================================== -->
+    <section data-section="03 / Live Interactive Elements" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10 dot-bg">
+      <div class="max-w-[1320px] w-full mx-auto space-y-6">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D79] block mb-1.5">03 / Interactive Design Elements</span>
+            <h2 class="font-serif font-bold text-[36px] sm:text-[48px] leading-none">Live <span class="italic font-normal text-[#38BDF8]">Component Demo</span></h2>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.16em] text-[#38BDF8]">Interactive — Click the Dial &amp; Drag the X-Ray Slider</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Live Working 360° Rotary Dial -->
+          <div class="lg:col-span-5 bg-[#111114] border border-[#242429] rounded-md p-6 flex flex-col items-center justify-between gap-4">
+            <div class="w-full flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.16em]">
+              <span class="text-[#38BDF8]">Home · 360° Rotary Dial</span>
+              <button id="demo-dial-next" type="button" class="text-[#FF4D79] hover:underline">Rotate +60° →</button>
+            </div>
+            <div class="relative w-[220px] h-[220px] flex items-center justify-center my-2">
+              <div class="absolute inset-0 rounded-full border border-[#F3F1ED]/15"></div>
+              <div class="absolute inset-6 rounded-full border border-dashed border-[#F3F1ED]/12"></div>
+              <div class="w-24 h-24 rounded-full border border-[#FF4D79]/40 bg-[#09090B] flex flex-col items-center justify-center">
+                <span id="demo-dial-num" class="font-serif italic font-bold text-[30px] leading-none text-[#FF4D79]">01</span>
+                <span id="demo-dial-type" class="text-[8px] uppercase tracking-[0.14em] text-[#A19E98] mt-1">Long-Read</span>
+              </div>
+              <div id="demo-dial-ring" class="absolute inset-0"></div>
+            </div>
+            <div id="demo-dial-title" class="font-serif font-semibold text-[18px] text-center text-[#F3F1ED]">
+              Neon &amp; Tradition: Modern Seoul
+            </div>
+          </div>
+
+          <!-- Live Working Dual-Reality X-Ray Curtain -->
+          <div class="lg:col-span-7 bg-[#111114] border border-[#242429] rounded-md p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.16em]">
+              <span class="text-[#FF4D79]">Long-Read · Dual-Reality X-Ray Curtain</span>
+              <span id="demo-xray-pct" class="text-[#F3F1ED]">50% / 50%</span>
+            </div>
+
+            <div class="relative w-full h-[240px] overflow-hidden border border-[#242429] bg-[#09090B]">
+              <img src="https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1000&q=80" alt="Neon" class="absolute inset-0 w-full h-full object-cover" />
+              <div class="absolute right-4 bottom-4 text-right">
+                <div class="text-[9px] uppercase tracking-[0.16em] text-[#38BDF8]">Reality B</div>
+                <div class="font-serif italic font-bold text-[22px] text-[#FF4D79]">Midnight Neon</div>
+              </div>
+              <div id="demo-xray-left" class="absolute inset-0" style="clip-path: inset(0 50% 0 0);">
+                <img src="https://images.unsplash.com/photo-1583167617240-1b4d8e5f9f27?auto=format&fit=crop&w=1000&q=80" alt="Hanok" class="w-full h-full object-cover" />
+                <div class="absolute left-4 bottom-4">
+                  <div class="text-[9px] uppercase tracking-[0.16em] text-[#A19E98]">Reality A</div>
+                  <div class="font-serif font-bold text-[22px] text-[#F3F1ED]">Bukchon Hanok</div>
+                </div>
+              </div>
+              <div id="demo-xray-line" class="absolute top-0 bottom-0 w-[2px] bg-[#FF4D79] shadow-[0_0_16px_#FF4D79]" style="left: 50%;"></div>
+            </div>
+
+            <div class="flex items-center gap-3 text-[11px] text-[#A19E98]">
+              <span>Hanok</span>
+              <input id="demo-xray-slider" type="range" min="5" max="95" value="50" class="flex-1 accent-[#FF4D79] cursor-pointer" />
+              <span class="text-[#FF4D79]">Neon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 09: 04 MEDIA GUIDELINES — EXCESS VS. MINIMAL TEXT             -->
+    <!-- =================================================================== -->
+    <section data-section="04 / Media Guidelines · Text" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10">
+      <div class="max-w-[1320px] w-full mx-auto space-y-8">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D79] block mb-1.5">04 / Media Guidelines</span>
+            <h2 class="font-serif font-bold text-[38px] sm:text-[50px] leading-none">Handling <span class="italic font-normal text-[#FF4D79]">Excess &amp; Minimal</span> Text</h2>
+          </div>
+          <span class="text-[12px] text-[#A19E98]">Protecting visual rhythm across unpredictable editorial copy</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Excess Text Rules -->
+          <div class="bg-[#111114] border border-[#FF4D79]/35 rounded-md p-7 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF4D79]">Excess Text Rules</span>
+              <span class="text-[11px] text-[#6B6863]">&gt; 1,500 Words / Long Titles</span>
+            </div>
+            <ul class="space-y-4 text-[14.5px] text-[#A19E98] font-light">
+              <li class="p-4 bg-[#09090B] border border-[#242429] rounded">
+                <strong class="text-[#F3F1ED] font-medium block mb-1">Line Clamping on Cards &amp; Dial</strong>
+                Clamp headlines at <span class="text-[#FF4D79]">3 lines</span> (`line-clamp-3`) and excerpts at <span class="text-[#FF4D79]">2 lines</span> so buttons never shift off-grid.
+              </li>
+              <li class="p-4 bg-[#09090B] border border-[#242429] rounded">
+                <strong class="text-[#F3F1ED] font-medium block mb-1">60–68ch Optimal Measure</strong>
+                Lock body columns to ~680px max width with `1.78` line-height for effortless dark-mode reading.
+              </li>
+              <li class="p-4 bg-[#09090B] border border-[#242429] rounded">
+                <strong class="text-[#F3F1ED] font-medium block mb-1">Mandatory Visual Pacing</strong>
+                Insert a Playfair italic Pull Quote or photo plate every <span class="text-[#FF4D79]">300–400 words</span>.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Minimal Text Rules -->
+          <div class="bg-[#111114] border border-[#38BDF8]/35 rounded-md p-7 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#38BDF8]">Minimal Text Rules</span>
+              <span class="text-[11px] text-[#6B6863]">&lt; 400 Words / Short Titles</span>
+            </div>
+            <ul class="space-y-4 text-[14.5px] text-[#A19E98] font-light">
+              <li class="p-4 bg-[#09090B] border border-[#242429] rounded">
+                <strong class="text-[#F3F1ED] font-medium block mb-1">Minimum Hero Height Lock</strong>
+                Short 2–3 word headlines keep a fixed container `min-h` and scale up one display step to maintain authority.
+              </li>
+              <li class="p-4 bg-[#09090B] border border-[#242429] rounded">
+                <strong class="text-[#F3F1ED] font-medium block mb-1">Omit Sticky Table of Contents</strong>
+                For short photo dispatches (&lt;400 words), hide the left TOC rail and center the column cleanly.
+              </li>
+              <li class="p-4 bg-[#09090B] border border-[#242429] rounded">
+                <strong class="text-[#F3F1ED] font-medium block mb-1">Elevate Visual Weight</strong>
+                Allow hero photography and pull quotes to carry the vertical rhythm rather than padding with empty space.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 10: 04 MEDIA GUIDELINES — IMAGES & VIDEOS                     -->
+    <!-- =================================================================== -->
+    <section data-section="04 / Media Guidelines · Imagery & Video" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10 dot-bg">
+      <div class="max-w-[1320px] w-full mx-auto space-y-8">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D79] block mb-1.5">04 / Media Guidelines</span>
+            <h2 class="font-serif font-bold text-[38px] sm:text-[50px] leading-none">Varying <span class="italic font-normal text-[#38BDF8]">Images &amp; Video</span></h2>
+          </div>
+          <span class="text-[12px] text-[#A19E98]">Aspect-ratio locks, portrait handling &amp; video playback rules</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-[#111114] border border-[#242429] rounded-md p-6 space-y-4">
+            <div class="aspect-video bg-[#17171C] border border-[#FF4D79]/40 flex items-center justify-center font-serif italic text-[22px] text-[#FF4D79]">16 : 9</div>
+            <h3 class="font-serif font-bold text-[22px]">Hero &amp; Video</h3>
+            <p class="text-[13px] text-[#A19E98] font-light leading-relaxed">
+              Full-bleed `object-fit: cover`. Ambient loops auto-play muted with `playsinline` and a mandatory Pause button.
+            </p>
+          </div>
+
+          <div class="bg-[#111114] border border-[#242429] rounded-md p-6 space-y-4">
+            <div class="aspect-[3/2] bg-[#17171C] border border-[#38BDF8]/40 flex items-center justify-center font-serif italic text-[22px] text-[#38BDF8]">3 : 2</div>
+            <h3 class="font-serif font-bold text-[22px]">Cards &amp; Apertures</h3>
+            <p class="text-[13px] text-[#A19E98] font-light leading-relaxed">
+              Standardized landscape crop for Daily Wire cards and Weekly Top Five inline photo hover previews.
+            </p>
+          </div>
+
+          <div class="bg-[#111114] border border-[#242429] rounded-md p-6 space-y-4">
+            <div class="h-28 w-24 mx-auto bg-[#17171C] border border-[#F3F1ED]/30 flex items-center justify-center font-serif italic text-[20px] text-[#F3F1ED]">4 : 5</div>
+            <h3 class="font-serif font-bold text-[22px]">Author Portraits</h3>
+            <p class="text-[13px] text-[#A19E98] font-light leading-relaxed">
+              Vertical framing locked with `object-position: top center` so faces and eyes are never awkwardly cropped.
+            </p>
+          </div>
+
+          <div class="bg-[#111114] border border-[#242429] rounded-md p-6 space-y-4">
+            <div class="h-28 bg-[#17171C] border border-dashed border-[#FF4D79]/50 flex flex-col items-center justify-center text-center p-2">
+              <span class="text-[10px] uppercase tracking-[0.14em] text-[#FF4D79]">Extreme Ratios</span>
+              <span class="text-[12px] text-[#A19E98] mt-1">Offset Plate / Diptych</span>
+            </div>
+            <h3 class="font-serif font-bold text-[22px]">Odd Sizes</h3>
+            <p class="text-[13px] text-[#A19E98] font-light leading-relaxed">
+              Vertical editorial photos never stretch into wide heroes—they move to 5-col side plates or 2-up diptychs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 11: 04 MEDIA GUIDELINES — TRANSITIONS & CUT-OFFS              -->
+    <!-- =================================================================== -->
+    <section data-section="04 / Media Guidelines · Transitions" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10">
+      <div class="max-w-[1320px] w-full mx-auto space-y-8">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FF4D79] block mb-1.5">04 / Media Guidelines</span>
+            <h2 class="font-serif font-bold text-[38px] sm:text-[50px] leading-none">Transitions, Cut-Offs &amp; <span class="italic font-normal text-[#FF4D79]">Mobile Rules</span></h2>
+          </div>
+          <span class="text-[12px] text-[#A19E98]">Choreographed pacing from first fold to mobile collapse</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 bg-[#111114] border border-[#242429] rounded-md space-y-3">
+            <div class="font-serif italic font-bold text-[34px] text-[#FF4D79] leading-none">01</div>
+            <h3 class="font-serif font-bold text-[22px]">Above-the-Fold Cut-Off</h3>
+            <p class="text-[13.5px] text-[#A19E98] font-light leading-relaxed">
+              Every hero fits cleanly inside `100vh` with a bottom hairline and scroll cue (`↓`)—preventing awkward mid-sentence cuts.
+            </p>
+          </div>
+
+          <div class="p-6 bg-[#111114] border border-[#242429] rounded-md space-y-3">
+            <div class="font-serif italic font-bold text-[34px] text-[#38BDF8] leading-none">02</div>
+            <h3 class="font-serif font-bold text-[22px]">Rotary Dial Physics</h3>
+            <p class="text-[13.5px] text-[#A19E98] font-light leading-relaxed">
+              Smart Animate `850ms` custom bezier (`0.16, 1, 0.3, 1`) with ±60° ring rotation and upright counter-rotated labels.
+            </p>
+          </div>
+
+          <div class="p-6 bg-[#111114] border border-[#242429] rounded-md space-y-3">
+            <div class="font-serif italic font-bold text-[34px] text-[#FF4D79] leading-none">03</div>
+            <h3 class="font-serif font-bold text-[22px]">Page Route Dissolve</h3>
+            <p class="text-[13.5px] text-[#A19E98] font-light leading-relaxed">
+              Home → Article or Long-Read transitions use a calm `300ms` crossfade over `#09090B` with zero white flash.
+            </p>
+          </div>
+
+          <div class="p-6 bg-[#111114] border border-[#242429] rounded-md space-y-3">
+            <div class="font-serif italic font-bold text-[34px] text-[#38BDF8] leading-none">04</div>
+            <h3 class="font-serif font-bold text-[22px]">Mobile Collapse</h3>
+            <p class="text-[13.5px] text-[#A19E98] font-light leading-relaxed">
+              Below `768px`, 16-column diagonal essays collapse to 4-col linear flow, and hover apertures become visible thumbnails.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 12: 05 TIME ESTIMATE — DESIGN & DEVELOPMENT                   -->
+    <!-- =================================================================== -->
+    <section data-section="05 / Time Estimate" class="slide min-h-full w-full flex-col justify-center px-6 sm:px-14 lg:px-20 py-10 dot-bg">
+      <div class="max-w-[1320px] w-full mx-auto space-y-8">
+        <div class="border-b border-[#242429] pb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#38BDF8] block mb-1.5">05 / Project Timeline Estimate</span>
+            <h2 class="font-serif font-bold text-[38px] sm:text-[50px] leading-none">7 Weeks <span class="italic font-normal text-[#FF4D79]">to Live Launch</span></h2>
+          </div>
+          <span class="text-[12px] text-[#A19E98]">1 Product Designer · 1 Frontend Engineer · 1 CMS Developer</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Bar Breakdown (8 Cols) -->
+          <div class="lg:col-span-8 bg-[#111114] border border-[#242429] rounded-md p-7 space-y-5">
+            <div class="space-y-2">
+              <div class="flex justify-between text-[13px]">
+                <span class="font-medium text-[#F3F1ED]">Phase 1 · Design Finalization, Responsive &amp; Motion Handoff</span>
+                <span class="font-semibold text-[#FF4D79]">72 hrs (~2 wks)</span>
+              </div>
+              <div class="h-3 bg-[#09090B] border border-[#242429] rounded-full overflow-hidden">
+                <div class="h-full bg-[#FF4D79] rounded-full" style="width: 27%;"></div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex justify-between text-[13px]">
+                <span class="font-medium text-[#F3F1ED]">Phase 2A · Core Setup, Tokens &amp; Home Rotary Dial</span>
+                <span class="font-semibold text-[#38BDF8]">64 hrs</span>
+              </div>
+              <div class="h-3 bg-[#09090B] border border-[#242429] rounded-full overflow-hidden">
+                <div class="h-full bg-[#38BDF8] rounded-full" style="width: 24%;"></div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex justify-between text-[13px]">
+                <span class="font-medium text-[#F3F1ED]">Phase 2B · Experimental Long-Read Lab (X-Ray &amp; Light Table)</span>
+                <span class="font-semibold text-[#FF4D79]">44 hrs</span>
+              </div>
+              <div class="h-3 bg-[#09090B] border border-[#242429] rounded-full overflow-hidden">
+                <div class="h-full bg-[#FF4D79]/80 rounded-full" style="width: 16.5%;"></div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex justify-between text-[13px]">
+                <span class="font-medium text-[#F3F1ED]">Phase 2C · Article Template, Headless CMS &amp; Cross-Device QA</span>
+                <span class="font-semibold text-[#F3F1ED]">88 hrs</span>
+              </div>
+              <div class="h-3 bg-[#09090B] border border-[#242429] rounded-full overflow-hidden">
+                <div class="h-full bg-[#F3F1ED]/80 rounded-full" style="width: 32.5%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Metric Card (4 Cols) -->
+          <div class="lg:col-span-4 bg-[#111114] border border-[#FF4D79]/45 rounded-md p-7 space-y-5 text-center">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FF4D79]">Total Delivery Scope</div>
+            <div class="font-serif font-bold text-[64px] leading-none text-[#F3F1ED]">268<span class="text-[28px] text-[#FF4D79]">h</span></div>
+            <div class="text-[14px] text-[#A19E98]">~2 Weeks Design · ~5 Weeks Dev</div>
+            <div class="pt-4 border-t border-[#242429] text-[12px] text-[#6B6863] italic">
+              +1 bonus week if we add real-time Seoul night-alley ambient audio.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 13: CLOSING & LIVE PROTOTYPE Q&A                              -->
+    <!-- =================================================================== -->
+    <section data-section="06 / Closing" class="slide min-h-full w-full flex-col items-center justify-center text-center px-6 sm:px-14 relative overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center font-kr font-black text-[30vw] leading-none text-[#F3F1ED]/[0.03]">봄날</div>
+
+      <div class="relative z-10 max-w-2xl space-y-6">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#FF4D79]">BOMNAL · Seoul Culture Journal</div>
+        <h2 class="font-serif font-bold text-[58px] sm:text-[84px] leading-[0.95] text-[#F3F1ED]">Thank You.</h2>
+        <p class="font-serif italic text-[24px] sm:text-[28px] text-[#A19E98]">
+          “Keep looking. There’s always another story.”
+        </p>
+        <div class="w-16 h-[2px] bg-[#FF4D79] mx-auto my-4"></div>
+        <div class="text-[12px] uppercase tracking-[0.18em] text-[#6B6863]">
+          Ready for Live Figma Prototype Walkthrough &amp; Q&amp;A
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM PRESENTER CONTROLS & PROGRESS BAR                              -->
+  <!-- ===================================================================== -->
+  <footer class="h-14 shrink-0 border-t border-[#242429] bg-[#09090B]/95 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between gap-4 z-40">
+    <div class="flex items-center gap-2">
+      <button id="btn-prev" type="button" class="px-3.5 py-1.5 rounded bg-[#111114] border border-[#242429] hover:border-[#FF4D79] hover:text-[#FF4D79] text-[12px] transition-colors">
+        ← Prev
+      </button>
+      <button id="btn-next" type="button" class="px-3.5 py-1.5 rounded bg-[#FF4D79] hover:bg-[#ff658b] text-[#09090B] font-semibold text-[12px] transition-colors">
+        Next →
+      </button>
+    </div>
+
+    <!-- Clickable Progress Track -->
+    <div id="progress-dots" class="hidden md:flex items-center gap-1.5 flex-1 max-w-md justify-center"></div>
+
+    <div class="text-[11px] text-[#6B6863] uppercase tracking-[0.14em] hidden sm:block">
+      Playfair Display + Inter · BOMNAL 2026
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE OVERVIEW GRID MODAL (Key: O)                                    -->
+  <!-- ===================================================================== -->
+  <div id="overview-modal" class="fixed inset-0 z-50 hidden bg-[#09090B]/96 backdrop-blur-xl p-6 sm:p-10 overflow-y-auto">
+    <div class="max-w-[1280px] mx-auto space-y-6">
+      <div class="flex items-center justify-between border-b border-[#242429] pb-4">
+        <div>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FF4D79] block">Deck Navigator</span>
+          <h3 class="font-serif font-bold text-[28px]">All 13 Slides</h3>
+        </div>
+        <button id="close-overview" type="button" class="px-3.5 py-1.5 rounded bg-[#111114] border border-[#242429] hover:border-[#FF4D79] text-[12px]">
+          ESC ✕
+        </button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-16 right-6 z-[80] bg-[#17171C] border border-[#FF4D79] text-[#F3F1ED] text-[11px] uppercase tracking-[0.14em] px-4 py-2 rounded opacity-0 translate-y-2 pointer-events-none transition-all duration-200">
+    Copied
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PRESENTATION ENGINE & LIVE COMPONENT DEMOS                            -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counterEl = document.getElementById('slide-counter');
+      const sectionLabelEl = document.getElementById('top-section-label');
+      const progressDots = document.getElementById('progress-dots');
+      const overviewModal = document.getElementById('overview-modal');
+      const overviewGrid = document.getElementById('overview-grid');
+      const deckStage = document.getElementById('deck-stage');
+      const toast = document.getElementById('toast');
+
+      let current = 0;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 1600);
+      }
+
+      // Clipboard Copy (iframe-safe)
+      function copyValue(val) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Copied: ' + val);
+        } catch (e) {
+          showToast(val);
+        }
+      }
+
+      // Render Neutral Color Swatches on Slide 4
+      const neutralData = [
+        { hex: '#09090B', name: 'Obsidian', role: 'Canvas' },
+        { hex: '#111114', name: 'Elevated', role: 'Surfaces' },
+        { hex: '#17171C', name: 'Card', role: 'Inputs' },
+        { hex: '#242429', name: 'Hairline', role: '1px Rules' },
+        { hex: '#F3F1ED', name: 'Porcelain', role: 'Primary Ink' },
+        { hex: '#A19E98', name: 'Secondary', role: 'Body Copy' },
+        { hex: '#6B6863', name: 'Muted', role: 'Metadata' },
+      ];
+      const neutralContainer = document.getElementById('slide-neutrals');
+      if (neutralContainer) {
+        neutralContainer.innerHTML = neutralData.map((c) => `
+          <button type="button" data-copy="${c.hex}" class="copy-chip bg-[#111114] border border-[#242429] hover:border-[#FF4D79] rounded overflow-hidden text-left transition-colors">
+            <div class="h-20 w-full border-b border-[#242429]" style="background:${c.hex};"></div>
+            <div class="p-3">
+              <div class="text-[12px] font-semibold text-[#F3F1ED]">${c.hex}</div>
+              <div class="text-[11px] text-[#A19E98]">${c.name}</div>
+              <div class="text-[10px] text-[#6B6863]">${c.role}</div>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      document.querySelectorAll('.copy-chip').forEach((btn) => {
+        btn.addEventListener('click', () => copyValue(btn.getAttribute('data-copy')));
+      });
+
+      // Build Progress Dots & Overview Grid
+      const slideTitles = [
+        'Cover — BOMNAL',
+        'Inspiration: Seoul in Two Tempos',
+        'Inspiration: Template vs. Custom',
+        'Design System: Color Tokens',
+        'Design System: Playfair & Inter',
+        'Design System: Grids & Spacing',
+        'Style: Photography & Art Direction',
+        'Elements: Live Interactive Demo',
+        'Media: Excess & Minimal Text',
+        'Media: Images & Video Ratios',
+        'Media: Transitions & Mobile Collapse',
+        'Timeline: 7 Weeks to Launch',
+        'Closing & Live Prototype Q&A',
+      ];
+
+      function buildNavigators() {
+        progressDots.innerHTML = slides.map((_, i) => `
+          <button type="button" data-go="${i}" class="h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-7 bg-[#FF4D79]' : 'w-2 bg-[#242429] hover:bg-[#A19E98]'}" title="Slide ${i + 1}"></button>
+        `).join('');
+
+        overviewGrid.innerHTML = slides.map((s, i) => `
+          <button type="button" data-go="${i}" class="overview-card p-5 bg-[#111114] border border-[#242429] hover:border-[#FF4D79] rounded-md text-left space-y-2 transition-colors">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FF4D79]">${String(i + 1).padStart(2, '0')} · ${s.getAttribute('data-section')}</div>
+            <div class="font-serif font-bold text-[19px] text-[#F3F1ED] leading-snug">${slideTitles[i] || 'Slide'}</div>
+          </button>
+        `).join('');
+
+        document.querySelectorAll('[data-go]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            goToSlide(parseInt(btn.getAttribute('data-go'), 10));
+            overviewModal.classList.add('hidden');
+          });
+        });
+      }
+
+      function goToSlide(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+        counterEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        sectionLabelEl.textContent = slides[current].getAttribute('data-section');
+        deckStage.scrollTop = 0;
+
+        progressDots.querySelectorAll('button').forEach((dot, i) => {
+          dot.className = i === current
+            ? 'h-1.5 w-7 rounded-full bg-[#FF4D79] transition-all duration-300'
+            : 'h-1.5 w-2 rounded-full bg-[#242429] hover:bg-[#A19E98] transition-all duration-300';
+        });
+      }
+
+      document.getElementById('btn-prev').addEventListener('click', () => goToSlide(current - 1));
+      document.getElementById('btn-next').addEventListener('click', () => goToSlide(current + 1));
+
+      document.getElementById('btn-overview').addEventListener('click', () => {
+        overviewModal.classList.toggle('hidden');
+      });
+      document.getElementById('close-overview').addEventListener('click', () => {
+        overviewModal.classList.add('hidden');
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      // Keyboard Navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') goToSlide(current + 1);
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') goToSlide(current - 1);
+        if (e.key === 'o' || e.key === 'O') overviewModal.classList.toggle('hidden');
+        if (e.key === 'Escape') overviewModal.classList.add('hidden');
+        if (e.key === 'f' || e.key === 'F') {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+          else document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      // Touch Swipe Navigation
+      let touchStartX = 0;
+      deckStage.addEventListener('touchstart', (e) => {
+        if (e.target.closest('input')) return;
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      deckStage.addEventListener('touchend', (e) => {
+        if (e.target.closest('input')) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (dx < -55) goToSlide(current + 1);
+        if (dx > 55) goToSlide(current - 1);
+      }, { passive: true });
+
+      // Live Demo 1: Mini 360° Rotary Dial on Slide 8
+      const demoStories = [
+        { num: '01', title: 'Neon & Tradition: Modern Seoul', type: 'Long-Read', long: true },
+        { num: '02', title: 'Neo-Hanok Spatial Dynamics', type: 'Daily Wire', long: false },
+        { num: '03', title: 'Seongsu Vinyl & Tea Labs', type: 'Daily Wire', long: false },
+        { num: '04', title: 'Asymmetry of Joseon Moon Jars', type: 'Long-Read', long: true },
+        { num: '05', title: 'Yeouido Cherry Blossom Drift', type: 'Daily Wire', long: false },
+        { num: '06', title: 'Mulberry Paper Hanji Outerwear', type: 'Daily Wire', long: false },
+      ];
+      const demoRing = document.getElementById('demo-dial-ring');
+      let demoIdx = 0;
+
+      function initDemoDial() {
+        if (!demoRing) return;
+        demoRing.innerHTML = demoStories.map((st, i) => {
+          const rad = (i * 60 - 90) * (Math.PI / 180);
+          const x = 50 + 48 * Math.cos(rad);
+          const y = 50 + 48 * Math.sin(rad);
+          return `
+            <button type="button" data-dnode="${i}" class="absolute -translate-x-1/2 -translate-y-1/2" style="left:${x}%; top:${y}%;">
+              <span class="demo-node-lbl flex items-center justify-center w-8 h-8 rounded-full text-[10px] font-semibold border transition-all">${st.num}</span>
+            </button>
+          `;
+        }).join('');
+        demoRing.querySelectorAll('[data-dnode]').forEach((b) => {
+          b.addEventListener('click', () => setDemoDial(parseInt(b.getAttribute('data-dnode'), 10)));
+        });
+        setDemoDial(0);
+      }
+
+      function setDemoDial(idx) {
+        demoIdx = (idx + demoStories.length) % demoStories.length;
+        const cur = demoStories[demoIdx];
+        const rot = -demoIdx * 60;
+        demoRing.style.transform = `rotate(${rot}deg)`;
+        demoRing.querySelectorAll('[data-dnode]').forEach((b, i) => {
+          const lbl = b.querySelector('.demo-node-lbl');
+          const active = i === demoIdx;
+          const isLong = demoStories[i].long;
+          lbl.style.transform = `rotate(${-rot}deg) scale(${active ? 1.15 : 1})`;
+          if (active) {
+            lbl.className = isLong
+              ? 'demo-node-lbl flex items-center justify-center w-8 h-8 rounded-full text-[10px] font-semibold border border-[#F3F1ED] bg-[#FF4D79] text-[#09090B]'
+              : 'demo-node-lbl flex items-center justify-center w-8 h-8 rounded-full text-[10px] font-semibold border border-[#F3F1ED] bg-[#38BDF8] text-[#09090B]';
+          } else {
+            lbl.className = isLong
+              ? 'demo-node-lbl flex items-center justify-center w-8 h-8 rounded-full text-[10px] font-semibold border border-[#FF4D79] bg-[#09090B] text-[#FF4D79]'
+              : 'demo-node-lbl flex items-center justify-center w-8 h-8 rounded-full text-[10px] font-semibold border border-[#38BDF8] bg-[#09090B] text-[#38BDF8]';
+          }
+        });
+        document.getElementById('demo-dial-num').textContent = cur.num;
+        document.getElementById('demo-dial-num').className = `font-serif italic font-bold text-[30px] leading-none ${cur.long ? 'text-[#FF4D79]' : 'text-[#38BDF8]'}`;
+        document.getElementById('demo-dial-type').textContent = cur.type;
+        document.getElementById('demo-dial-title').textContent = cur.title;
+      }
+
+      document.getElementById('demo-dial-next')?.addEventListener('click', () => setDemoDial(demoIdx + 1));
+
+      // Live Demo 2: Dual-Reality X-Ray Curtain Slider on Slide 8
+      const xSlider = document.getElementById('demo-xray-slider');
+      const xLeft = document.getElementById('demo-xray-left');
+      const xLine = document.getElementById('demo-xray-line');
+      const xPct = document.getElementById('demo-xray-pct');
+      xSlider?.addEventListener('input', () => {
+        const v = parseInt(xSlider.value, 10);
+        xLeft.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+        xLine.style.left = v + '%';
+        xPct.textContent = `${v}% / ${100 - v}%`;
+      });
+
+      buildNavigators();
+      initDemoDial();
+      goToSlide(0);
+    })();
+  </script>
+</body>
+</html>
